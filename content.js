@@ -35,58 +35,53 @@ module.exports = {
   },
 
   // Зочид буудлын өрөөнүүд (carousel - Generic Template, Send Message #21)
-  // Screenshot дээр 7 өрөөний зураг байсан тул "Бүтэн люкс" болон "Ерөнхийлөгчийн өрөө"-г нэмж оруулав.
-  // Үнэ, нэрийг өөрийн бодит мэдээллээр солино уу — screenshot дээр тодорхойгүй байсан тул placeholder орсон.
   hotelRooms: [
     {
       title: "Стандарт 1 ортой өрөө",
       subtitle: "Standard double room. Үнэ: 189.000₮",
       imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_2bf84948a655e2089fe2bf5aef736456.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_1"
+      buttonText: "🖼️ Зураг",
+      buttonPayload: "MENU_HOTEL_ROOM_PHOTOS"
     },
     {
       title: "Стандарт 2 ортой өрөө",
       subtitle: "Standard twin room. Үнэ: 199.000₮",
-      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_96e71cfe0446a96ecb2eebbc29d7d416.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_2"
+      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_96e71cfe0446a96ecb2eebbc29d7d416.png"
     },
     {
       title: "Стандарт 3 ортой өрөө",
       subtitle: "Standard triple room. Үнэ: 219.000₮",
-      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_19a769c7add9358333cf3d1b803ff9ee.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_3"
+      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_19a769c7add9358333cf3d1b803ff9ee.png"
     },
     {
       title: "Өргөн 2 ортой өрөө",
       subtitle: "Superior twin room. Үнэ: 269.000₮",
-      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_da5fe2fbf80a1c52722b7516f394ea8c.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_4"
+      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_da5fe2fbf80a1c52722b7516f394ea8c.png"
     },
     {
       title: "Хагас люкс өрөө",
       subtitle: "Superior double room. Үнэ: 299.000₮",
-      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_6d553e6fd90f5551a009d7118acbc367.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_5"
+      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_6d553e6fd90f5551a009d7118acbc367.png"
     },
     {
       title: "Бүтэн люкс өрөө",
-      subtitle: "Deluxe suite. Үнэ: ЗАСАХ ШААРДЛАГАТАЙ",
-      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_99a0d83d9b31fef64cf070ce236d8af7.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_6"
+      subtitle: "Deluxe suite. Үнэ: 349.000₮",
+      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_99a0d83d9b31fef64cf070ce236d8af7.png"
     },
     {
       title: "Ерөнхийлөгчийн өрөө",
-      subtitle: "Presidential room. Үнэ: ЗАСАХ ШААРДЛАГАТАЙ",
-      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_d68b639bc2ae6c0dd15b7803de443686.png",
-      buttonText: "Захиалах",
-      buttonPayload: "BOOK_ROOM_7"
+      subtitle: "Presidential room. Үнэ: 550.000₮",
+      imageUrl: "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_d68b639bc2ae6c0dd15b7803de443686.png"
     }
+  ],
+  hotelRoomPhotos: [
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_c50744ad722bf05cc875cd04eb5da78b.png",
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_f3320213f08b7b09df50ef2c4e334abb.png",
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_50c85c3949ea20825ad2046b2ef4db7c.png",
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_90d780756d4feeca2ce36850e48b89e1.png",
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_b7abd1ced1e49c7a8fb0b99b790b416d.png",
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_752d2544536289d2c074f68f32bb0313.png",
+    "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_54d1fbf222ca845638ce5cd5aece20bd.png"
   ],
   hotelPhone: "77220422",
 
@@ -163,7 +158,6 @@ module.exports = {
   // Монос газ (Send Message #8)
   gas: {
     text: "⛽ МОНОС ГАЗ\n\nАхуйн болон авто машины хийгээр цэнэглэх станц.\nМөн газ, газын плита, галын хор, галын аюулгүй байдлын самбар болон бусад хэрэгслийн худалдаа.\n\n🎁 2026.09.01 хүртэл сугалаат худалдаа зарласан байна!\nАзтан: Мустанг-5 мотоцикль, батарейтэй хөлдөөгч, аяллын эрх, бусад...\n\n⏰ Ажиллах цаг: 09:00-21:00\n📞 Холбоо барих: 89604002",
-    buttonText: "🎁 Сугалааны мэдээлэл",
     images: [
       "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_00e908cfacfa164ce54bd00a408dbf49.jpg",
       "https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_c658cc8b7d9c7a2f0ed23cd103eab375.jpg",
@@ -187,6 +181,6 @@ module.exports = {
   },
 
   // Ерөнхий "буцах" товч
-  backToMenuText: "🔙 Үндсэн цэс рүү буцах",
+  backToMenuText: "🔙 Үндсэн цэс",
   backToMenuPayload: "MENU_MAIN"
 };

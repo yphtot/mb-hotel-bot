@@ -1,6 +1,6 @@
+const { createHmac, timingSafeEqual } = require('node:crypto');
 const express = require('express');
 const app = express();
-app.use(express.json());
 
 const content = require('./content');
 const {
@@ -12,45 +12,76 @@ const {
   sendInfoWithBack
 } = require('./messenger');
 
-const VERIFY_TOKEN = process.env.VERIFY_TOKEN || "manai_nuuts_token_123";
+const { META_APP_SECRET, PAGE_ACCESS_TOKEN, PAGE_ID, VERIFY_TOKEN } = process.env;
+if (!META_APP_SECRET || !PAGE_ACCESS_TOKEN || !VERIFY_TOKEN || !/^\d+$/.test(PAGE_ID || '')) {
+  console.error('Configure META_APP_SECRET, PAGE_ACCESS_TOKEN, PAGE_ID and VERIFY_TOKEN before starting.');
+  process.exit(1);
+}
 
-// ===== 1) Facebook Webhook баталгаажуулалт =====
+app.get('/', (req, res) => res.status(200).send('MB Hotel Messenger bot'));
+
 app.get('/webhook', (req, res) => {
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
   const challenge = req.query['hub.challenge'];
 
-  if (mode === 'subscribe' && token === VERIFY_TOKEN) {
+  if (mode === 'subscribe' && token === VERIFY_TOKEN && typeof challenge === 'string') {
     console.log('WEBHOOK_VERIFIED');
-    return res.status(200).send(challenge);
+    return res.status(200).type('text/plain').send(challenge);
   }
   res.sendStatus(403);
 });
 
-// ===== 2) Хэрэглэгчийн мессеж/товч дарсныг хүлээж авах =====
-app.post('/webhook', (req, res) => {
-  const body = req.body;
-
-  if (body.object === 'page') {
-    body.entry.forEach(entry => {
-      const event = entry.messaging[0];
-      const senderId = event.sender.id;
-
-      if (event.postback) {
-        handlePayload(senderId, event.postback.payload);
-      } else if (event.message) {
-        if (event.message.quick_reply) {
-          handlePayload(senderId, event.message.quick_reply.payload);
-        } else if (event.message.text) {
-          handleFreeText(senderId, event.message.text);
-        }
-      }
-    });
-    res.status(200).send('EVENT_RECEIVED');
-  } else {
-    res.sendStatus(404);
+const parseWebhook = express.json({
+  verify(req, res, body) {
+    const signature = req.get('X-Hub-Signature-256') || '';
+    if (!/^sha256=[a-f0-9]{64}$/i.test(signature)) {
+      throw new Error('Invalid webhook signature');
+    }
+    const expected = createHmac('sha256', META_APP_SECRET).update(body).digest();
+    const received = Buffer.from(signature.slice(7), 'hex');
+    if (!timingSafeEqual(expected, received)) {
+      throw new Error('Invalid webhook signature');
+    }
   }
 });
+
+app.post('/webhook', parseWebhook, (req, res) => {
+  if (!req.is('application/json') || !req.body?.object) {
+    return res.sendStatus(400);
+  }
+  if (req.body.object !== 'page') {
+    return res.sendStatus(404);
+  }
+  if (!Array.isArray(req.body.entry)) {
+    return res.sendStatus(400);
+  }
+
+  res.status(200).send('EVENT_RECEIVED');
+  void handleEntries(req.body.entry).catch(() => console.error('Webhook processing failed'));
+});
+
+app.use((error, req, res, next) => {
+  res.sendStatus(error.status || 500);
+});
+
+async function handleEntries(entries) {
+  for (const entry of entries) {
+    if (entry?.id !== PAGE_ID || !Array.isArray(entry.messaging)) continue;
+
+    for (const event of entry.messaging) {
+      const senderId = event?.sender?.id;
+      if (!senderId || senderId === PAGE_ID || event.message?.is_echo) continue;
+
+      const payload = event.postback?.payload ?? event.message?.quick_reply?.payload;
+      if (typeof payload === 'string') {
+        await handlePayload(senderId, payload);
+      } else if (typeof event.message?.text === 'string') {
+        await sendMainMenu(senderId);
+      }
+    }
+  }
+}
 
 // ===== 3) Цэсний бүх салбарыг энд удирдана =====
 async function handlePayload(senderId, payload) {
@@ -76,9 +107,17 @@ async function handlePayload(senderId, payload) {
 
     case 'MENU_HOTEL_ROOMS':
       await sendCarousel(senderId, content.hotelRooms);
-      await sendInfoWithBack(senderId, "Дээрх өрөөнүүдээс сонголт хийнэ үү 👆");
+      await sendInfoWithBack(senderId, "Дэлгэрэнгүй зургуудыг үзэх бол эхний картын «Зураг» товчийг дарна уу. 👆");
       break;
 
+    case 'MENU_HOTEL_ROOM_PHOTOS':
+      for (const imageUrl of content.hotelRoomPhotos) {
+        await sendImage(senderId, imageUrl);
+      }
+      await sendInfoWithBack(senderId, `📞 Өрөө захиалах утас: ${content.hotelPhone}`);
+      break;
+
+    // Өмнө илгээсэн картын захиалгын товчнуудыг дэмжинэ.
     case 'BOOK_ROOM_1':
     case 'BOOK_ROOM_2':
     case 'BOOK_ROOM_3':
@@ -95,7 +134,7 @@ async function handlePayload(senderId, payload) {
       for (const img of content.store.images) {
         await sendImage(senderId, img);
       }
-      await sendInfoWithBack(senderId, " ");
+      await sendInfoWithBack(senderId, "Үндсэн цэс рүү буцах бол доорх товчийг дарна уу.");
       break;
 
     // --- Ресторан (Send Message #3 → #9) ---
@@ -110,7 +149,7 @@ async function handlePayload(senderId, payload) {
       for (const img of content.restaurant.menuImages) {
         await sendImage(senderId, img);
       }
-      await sendInfoWithBack(senderId, " ");
+      await sendInfoWithBack(senderId, "Үндсэн цэс рүү буцах бол доорх товчийг дарна уу.");
       break;
 
     // --- Караоке (Send Message #17) ---
@@ -143,17 +182,11 @@ async function handlePayload(senderId, payload) {
 
     // --- Монос газ (Send Message #8) ---
     case 'MENU_GAS':
+    case 'MENU_GAS_LOTTERY': // Өмнө илгээсэн товчоор одоогийн мэдээллийг харуулна.
       for (const img of content.gas.images) {
         await sendImage(senderId, img);
       }
-      await sendQuickReplies(senderId, content.gas.text, [
-        { title: content.gas.buttonText, payload: 'MENU_GAS_LOTTERY' },
-        { title: content.backToMenuText, payload: content.backToMenuPayload }
-      ]);
-      break;
-
-    case 'MENU_GAS_LOTTERY':
-      await sendInfoWithBack(senderId, "🎁 Сугалааны дэлгэрэнгүй мэдээллийг холбогдох дугаараар лавлана уу: 89604002");
+      await sendInfoWithBack(senderId, content.gas.text);
       break;
 
     // --- Хими цэвэрлэгээ (Send Message #11) ---
@@ -162,7 +195,7 @@ async function handlePayload(senderId, payload) {
       for (const img of content.dryclean.images) {
         await sendImage(senderId, img);
       }
-      await sendInfoWithBack(senderId, " ");
+      await sendInfoWithBack(senderId, "Үндсэн цэс рүү буцах бол доорх товчийг дарна уу.");
       break;
 
     // --- Бүх холбоо барих дугаар (Send Message #10) ---
@@ -173,11 +206,6 @@ async function handlePayload(senderId, payload) {
     default:
       await sendMainMenu(senderId);
   }
-}
-
-// Чөлөөт бичвэр бичихэд — цэс рүү буцаана
-async function handleFreeText(senderId, text) {
-  await sendMainMenu(senderId);
 }
 
 const PORT = process.env.PORT || 3000;

@@ -1,20 +1,24 @@
 const axios = require('axios');
 const content = require('./content');
 
-const PAGE_ACCESS_TOKEN = process.env.PAGE_ACCESS_TOKEN;
+const { PAGE_ACCESS_TOKEN, PAGE_ID } = process.env;
 
 // Facebook Send API руу дурын мессеж илгээх түгээмэл функц
 async function callSendAPI(senderId, messageData) {
   try {
     await axios.post(
-      `https://graph.facebook.com/v21.0/me/messages?access_token=${PAGE_ACCESS_TOKEN}`,
+      `https://graph.facebook.com/v25.0/${PAGE_ID}/messages`,
       {
         recipient: { id: senderId },
+        messaging_type: "RESPONSE",
         message: messageData
-      }
+      },
+      { headers: { Authorization: `Bearer ${PAGE_ACCESS_TOKEN}` }, timeout: 10000 }
     );
   } catch (error) {
-    console.error('Send API error:', error.response ? JSON.stringify(error.response.data) : error.message);
+    const status = error.response?.status ?? error.code ?? 'UNKNOWN';
+    const metaCode = error.response?.data?.error?.code;
+    console.error('Send API error:', status, metaCode ?? '');
   }
 }
 
@@ -42,18 +46,23 @@ function sendQuickReplies(senderId, text, options) {
 
 // Carousel (Generic Template) — өрөөнүүд шиг зурагтай сонголтууд гаргах
 function sendCarousel(senderId, items) {
-  const elements = items.map(item => ({
-    title: item.title,
-    subtitle: item.subtitle,
-    image_url: item.imageUrl,
-    buttons: [
-      {
+  const elements = items.map(item => {
+    const element = {
+      title: item.title,
+      subtitle: item.subtitle,
+      image_url: item.imageUrl
+    };
+
+    if (item.buttonText && item.buttonPayload) {
+      element.buttons = [{
         type: "postback",
         title: item.buttonText,
         payload: item.buttonPayload
-      }
-    ]
-  }));
+      }];
+    }
+
+    return element;
+  });
 
   return callSendAPI(senderId, {
     attachment: {
