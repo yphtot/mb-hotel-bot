@@ -1,4 +1,5 @@
 const { createHmac, timingSafeEqual } = require('node:crypto');
+const path = require('node:path');
 const express = require('express');
 const app = express();
 
@@ -18,7 +19,7 @@ if (!META_APP_SECRET || !PAGE_ACCESS_TOKEN || !VERIFY_TOKEN || !/^\d+$/.test(PAG
   process.exit(1);
 }
 
-app.get('/', (req, res) => res.status(200).send('MB Hotel Messenger bot'));
+app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'hotel.html')));
 
 app.get('/webhook', (req, res) => {
   const mode = req.query['hub.mode'];

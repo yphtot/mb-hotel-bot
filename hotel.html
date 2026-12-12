@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Баянхонгор дахь MB Hotel. Өрөө, үйлчилгээний мэдээлэл, холбоо барих утас болон Messenger.">
+  <meta name="theme-color" content="#142c25">
+  <title>MB Hotel · Баянхонгор</title>
+  <style>
+    :root { color-scheme: light; font: 1rem/1.6 system-ui, sans-serif; background: #f6f4ed; color: #172c25; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: #174838; text-underline-offset: .18em; }
+    a:focus-visible { outline: 3px solid #9a6928; outline-offset: 4px; }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    header { min-height: 4.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    header strong { font-size: 1.2rem; }
+    header a { font-weight: 650; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border-radius: 1.25rem; background: #142c25; color: #fffdf6; }
+    .intro { padding: clamp(1.5rem, 5vw, 4rem); align-self: center; }
+    .location { color: #e4ca9b; font-weight: 650; }
+    h1 { margin: .35rem 0 .6rem; font: 650 clamp(3rem, 8vw, 6rem)/1 Georgia, serif; letter-spacing: -.045em; }
+    .intro > p { max-width: 29rem; }
+    .photo { margin: 0; min-height: 19rem; background: #263c32; display: grid; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; padding: .5rem 1rem; border-radius: .45rem; font-weight: 700; text-decoration: none; border: 1px solid #e4ca9b; }
+    .primary { background: #e4ca9b; color: #142c25; }
+    .secondary { color: #fffdf6; }
+    .details { margin-block: clamp(2rem, 6vw, 4rem); }
+    .details h2 { font-size: clamp(1.45rem, 4vw, 2.1rem); margin: 0 0 .6rem; }
+    .details p { margin: 0; max-width: 42rem; }
+    footer { padding-block: 1rem 1.5rem; border-top: 1px solid #d5dbd0; color: #39483f; }
+    @media (max-width: 42rem) {
+      .hero { grid-template-columns: 1fr; }
+      .photo { min-height: 0; aspect-ratio: 16 / 10; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <strong>MB Hotel</strong>
+    <a href="https://www.facebook.com/MBHotelBayankhongor/">Facebook хуудас</a>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hotel-name">
+      <div class="intro">
+        <span class="location">Баянхонгор, Монгол</span>
+        <h1 id="hotel-name">MB Hotel</h1>
+        <p>Өрөөний үнэ, боломжит захиалга болон үйлчилгээний мэдээллийг утсаар эсвэл Messenger-ээр лавлаарай.</p>
+        <div class="actions">
+          <a class="button primary" href="tel:+97677220422">+976 7722 0422</a>
+          <a class="button secondary" href="https://m.me/MBHotelBayankhongor">Messenger</a>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="https://manybot-thumbnails.s3.eu-central-1.amazonaws.com/fb212842479418948/ca/big_57880a1aab5ad9080c5a8d53563471c7.jpg" alt="Баянхонгор дахь MB Hotel-ийн гадна тал" fetchpriority="high">
+      </figure>
+    </section>
+    <section class="details" aria-labelledby="services">
+      <h2 id="services">Үйлчилгээ</h2>
+      <p>Зочид буудал, ресторан, кофе шоп, караоке, фитнес, тоглоомын төв, хүнсний дэлгүүр, Монос газ, хими цэвэрлэгээ.</p>
+    </section>
+  </main>
+  <footer class="wrap">MB Hotel by Bayankhongor · Баянхонгор, Монгол</footer>
+</body>
+</html>
