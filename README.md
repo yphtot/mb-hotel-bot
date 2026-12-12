@@ -37,15 +37,17 @@
    - **Start Command:** `npm start`
    - **Instance Type:** Free
 4. "Environment" хэсэгт нэмнэ:
-   - `VERIFY_TOKEN` = өөрийн дурын үг (жишээ: `mbhotel_2026`)
+   - `VERIFY_TOKEN` = өөрийн үүсгэсэн урт, санамсаргүй утга
    - `PAGE_ACCESS_TOKEN` = Facebook Developers → Messenger Settings → Access Tokens
+   - `META_APP_SECRET` = тухайн Meta аппын App Secret
+   - `PAGE_ID` = холбох Facebook Page-ийн ID (MB Hotel: `212842479418948`)
 5. Deploy хийхэд URL өгнө: `https://mb-hotel-bot-xxxx.onrender.com`
 
 ## 4-р алхам: Facebook Webhook холбох
 1. developers.facebook.com → App-аа сонго → Messenger → Settings → Webhooks
 2. Callback URL: `https://mb-hotel-bot-xxxx.onrender.com/webhook`
 3. Verify Token: Render дээр тохируулсан яг ижил `VERIFY_TOKEN`
-4. Subscribe хийх fields: `messages`, `messaging_postbacks`
+4. Subscribe хийх fields: `messages`, `messaging_postbacks`. Дараа нь аппыг тухайн Page-д subscribe хийнэ.
 
 ## 5-р алхам: Get Started товч идэвхжүүлэх (НЭГ УДАА)
 Компьютер дээрээ (эсвэл Render-ийн Shell дээр):
@@ -56,7 +58,7 @@ PAGE_ACCESS_TOKEN=таны_page_access_token node setup.js
 Энэ нь Get Started товч, мэндчилгээ, Persistent menu-г идэвхжүүлнэ.
 
 ## 6-р алхам: Турших
-Өөрийн Facebook Page руу орж "Get Started" дараарай — цэс гарч эхэлнэ.
+Аппын туршилтын эрхтэй аккаунтаар Facebook Page руу орж "Get Started" дарна. Үндсэн цэс, өрөөний карт, «Зураг» товч, буцах товчийг шалгана. ManyChat ажиллаж байгаа бол шинэ аппын тестийг дуусгасны дараа үндсэн хариулагчийг шилжүүлнэ.
 
 ---
 
